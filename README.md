@@ -1,30 +1,66 @@
-# Implementation-of-Logistic-Regression-Model-to-Predict-the-Placement-Status-of-Student
-
+## Implementation-of-Logistic-Regression-Model-to-Predict-the-Placement-Status-of-Student
 ## AIM:
 To write a program to implement the the Logistic Regression Model to Predict the Placement Status of Student.
 
 ## Equipments Required:
-1. Hardware – PCs
-2. Anaconda – Python 3.7 Installation / Jupyter notebook
-
+Hardware – PCs
+Anaconda – Python 3.7 Installation / Jupyter notebook
 ## Algorithm
-1. 
-2. 
-3. 
-4. 
+Import the required libraries, load the Placement dataset using Pandas, remove unnecessary columns (sl_no and salary), and check for null or duplicate values.
+Convert all categorical columns into numerical values using LabelEncoder, then separate the dataset into input features (x) and target output (y).
+Split the dataset into training and testing sets using train_test_split, create the LogisticRegression model, and train it using the training data.
+Predict the test results, calculate evaluation metrics such as accuracy score, confusion matrix, and classification report, then display the confusion matrix graphically using ConfusionMatrixDisplay.
 
 ## Program:
-```
-/*
 Program to implement the the Logistic Regression Model to Predict the Placement Status of Student.
-Developed by: 
-RegisterNumber:  
-*/
+## Developed by: SHARIKA R
+## RegisterNumber:  212223230204
+
 ```
-
+import pandas as pd
+data=pd.read_csv("Placement_Data.csv")
+data.head()
+data1=data.copy()
+data1.head()
+data1=data1.drop(['sl_no','salary'],axis=1)
+data1.isnull().sum()
+data1.duplicated().sum()
+data1
+from sklearn.preprocessing import LabelEncoder
+le=LabelEncoder()
+data1["gender"]=le.fit_transform(data1["gender"])
+data1["ssc_b"]=le.fit_transform(data1["ssc_b"])
+data1["hsc_b"]=le.fit_transform(data1["hsc_b"])
+data1["hsc_s"]=le.fit_transform(data1["hsc_s"])
+data1["degree_t"]=le.fit_transform(data1["degree_t"])
+data1["workex"]=le.fit_transform(data1["workex"])
+data1["specialisation"]=le.fit_transform(data1["specialisation"])
+data1["status"]=le.fit_transform(data1["status"])
+data1
+x=data1.iloc[:, : -1]
+x
+y=data1["status"]
+y
+from sklearn.model_selection import train_test_split
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=0)
+from sklearn.linear_model import LogisticRegression
+model=LogisticRegression(solver="liblinear")
+model.fit(x_train,y_train)
+y_pred=model.predict(x_test)
+from sklearn.metrics import accuracy_score,confusion_matrix,classification_report
+accuracy=accuracy_score(y_test,y_pred)
+confusion=confusion_matrix(y_test,y_pred)
+cr=classification_report(y_test,y_pred)
+print("Accuracy score:",accuracy)
+print("\nConfusion matrix:\n",confusion)
+print("\nClassification Report:\n",cr)
+from sklearn import metrics
+cm_display=metrics.ConfusionMatrixDisplay(confusion_matrix=confusion,display_labels=[True,False])
+cm_display.plot()
+```
 ## Output:
-![the Logistic Regression Model to Predict the Placement Status of Student](sam.png)
-
+<img width="697" height="417" alt="image" src="https://github.com/user-attachments/assets/1c8b0988-0818-44a5-a6a4-a92af36ed5f5" />
+<img width="991" height="722" alt="image" src="https://github.com/user-attachments/assets/5e39052e-0224-41ee-945b-52972c45e18f" />
 
 ## Result:
 Thus the program to implement the the Logistic Regression Model to Predict the Placement Status of Student is written and verified using python programming.
